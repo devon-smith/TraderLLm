@@ -1,0 +1,37 @@
+# TraderLLM Configuration
+
+# NLP Pipeline Settings
+nlp:
+  # Confidence threshold for Level 2 (stage for confirmation)
+  level_2_threshold: 0.70
+
+  # Confidence threshold for Level 3 (autonomous execution)
+  level_3_threshold: 0.95
+
+  # How long quotes remain valid (seconds)
+  quote_validity_seconds: 30
+
+# Order Management Settings
+orders:
+  # Maximum trade size (base currency units)
+  max_trade_size: 500000000  # 500M
+
+  # Minimum trade size
+  min_trade_size: 10000  # 10K
+
+  # Maximum size for Level 3 autonomous execution
+  level_3_max_size: 10000000  # 10M
+
+  # Order timeout before expiry (seconds)
+  order_timeout_seconds: 300
+
+# Dashboard Server Settings
+server:
+  host: "127.0.0.1"
+  port: 8000
+  debug: false
+
+# Logging Settings
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

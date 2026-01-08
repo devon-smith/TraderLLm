@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FX Trading Agent - Live Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">TraderLLM</span>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot status-active"></span>
+                <span>LIVE</span>
+            </div>
+        </div>
+        <div class="header-center">
+            <h1>FX Trading Agent Dashboard</h1>
+        </div>
+        <div class="header-right">
+            <div class="stats-mini">
+                <div class="stat-item">
+                    <span class="stat-label">Orders</span>
+                    <span class="stat-value" id="orderCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Panel: Chat -->
+        <div class="panel panel-chat">
+            <div class="panel-header">
+                <h2>
+                    <span class="panel-icon">💬</span>
+                    Live Chat Feed
+                </h2>
+                <div class="panel-controls">
+                    <button class="btn btn-small" id="clearChat">Clear</button>
+                    <button class="btn btn-small btn-primary" id="simulateBtn">Simulate</button>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-welcome">
+                        <div class="welcome-icon">💬</div>
+                        <h3>Ready to Parse</h3>
+                        <p>Enter a message below or click "Simulate" to generate synthetic conversations</p>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-footer">
+                <form class="chat-input-form" id="chatForm">
+                    <input
+                        type="text"
+                        class="chat-input"
+                        id="messageInput"
+                        placeholder="Type a trading message... (e.g., 'Can I get a price in 50 yards cable?')"
+                        autocomplete="off"
+                    />
+                    <button type="submit" class="btn btn-primary">
+                        Send <span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Center Panel: NLP Analysis -->
+        <div class="panel panel-analysis">
+            <div class="panel-header">
+                <h2>
+                    <span class="panel-icon">🧠</span>
+                    NLP Analysis
+                </h2>
+            </div>
+            <div class="panel-body">
+                <div class="analysis-container" id="analysisContainer">
+                    <div class="analysis-welcome">
+                        <div class="welcome-icon">🧠</div>
+                        <h3>Real-time NLP Processing</h3>
+                        <p>Messages will be analyzed here with intent classification and entity extraction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Orders -->
+        <div class="panel panel-orders">
+            <div class="panel-header">
+                <h2>
+                    <span class="panel-icon">📊</span>
+                    Staged Orders
+                </h2>
+                <div class="panel-controls">
+                    <button class="btn btn-small" id="clearOrders">Clear All</button>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="orders-container" id="ordersContainer">
+                    <div class="orders-welcome">
+                        <div class="welcome-icon">📊</div>
+                        <h3>No Orders Yet</h3>
+                        <p>Orders will appear here as they are staged for execution</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Panel: Conversation State -->
+    <div class="bottom-panel">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>
+                    <span class="panel-icon">🔄</span>
+                    Conversation State
+                </h2>
+            </div>
+            <div class="panel-body panel-body-horizontal">
+                <div class="state-grid" id="stateGrid">
+                    <div class="state-card">
+                        <div class="state-label">Phase</div>
+                        <div class="state-value" id="statePhase">IDLE</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-label">Currency Pair</div>
+                        <div class="state-value" id="statePair">-</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-label">Amount</div>
+                        <div class="state-value" id="stateAmount">-</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-label">Side</div>
+                        <div class="state-value" id="stateSide">-</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-label">Price</div>
+                        <div class="state-value" id="statePrice">-</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-label">Last Intent</div>
+                        <div class="state-value" id="stateIntent">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Order Confirmation</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Order details will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalConfirm">Execute Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/app.js?v=4"></script>
+</body>
+</html>
